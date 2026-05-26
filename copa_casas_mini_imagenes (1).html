@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Copa de las Casas - Mini</title>
+<style>
+body{
+    margin:0;
+    background:#1b1a17;
+    color:#f4e7c5;
+    font-family:Georgia, serif;
+}
+header{
+    background:#2d2416;
+    padding:20px;
+    text-align:center;
+    border-bottom:3px solid #c9a44c;
+}
+h1{
+    margin:0;
+    font-size:42px;
+}
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:20px;
+    padding:30px;
+}
+.card{
+    background:#2b241c;
+    border:2px solid #c9a44c;
+    border-radius:18px;
+    padding:20px;
+    text-align:center;
+    box-shadow:0 0 20px rgba(0,0,0,.5);
+}
+.card img{
+    width:140px;
+    height:140px;
+    object-fit:cover;
+    border-radius:50%;
+    border:4px solid #c9a44c;
+}
+.house{
+    font-size:28px;
+    margin:15px 0 10px;
+}
+.motto{
+    font-style:italic;
+    color:#d8c28a;
+}
+.points{
+    font-size:34px;
+    margin:15px 0;
+}
+button{
+    padding:10px 16px;
+    margin:5px;
+    border:none;
+    border-radius:10px;
+    font-size:18px;
+    cursor:pointer;
+}
+.add{background:#2e7d32;color:white;}
+.remove{background:#8b1e1e;color:white;}
+</style>
+</head>
+<body>
+
+<header>
+<h1>⚔️ Copa de las Casas Bestiales ⚔️</h1>
+<p>Versión mini medieval</p>
+</header>
+
+<section class="grid">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1546182990-dffeafbe841d?q=80&w=800&auto=format&fit=crop" alt="Lobo">
+<div class="house">Casa del Lobo</div>
+<div class="motto">“Nadie queda atrás.”</div>
+<div class="points" id="p1">0</div>
+<button class="add" onclick="change('p1',10)">+10</button>
+<button class="remove" onclick="change('p1',-10)">-10</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1551085254-e96b210db58a?q=80&w=800&auto=format&fit=crop" alt="Dragón">
+<div class="house">Casa del Dragón</div>
+<div class="motto">“El fuego permanece.”</div>
+<div class="points" id="p2">0</div>
+<button class="add" onclick="change('p2',10)">+10</button>
+<button class="remove" onclick="change('p2',-10)">-10</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1517849845537-4d257902454a?q=80&w=800&auto=format&fit=crop" alt="León">
+<div class="house">Casa del León</div>
+<div class="motto">“Rugimos antes de caer.”</div>
+<div class="points" id="p3">0</div>
+<button class="add" onclick="change('p3',10)">+10</button>
+<button class="remove" onclick="change('p3',-10)">-10</button>
+</div>
+
+</section>
+
+<script>
+function change(id,val){
+   const el=document.getElementById(id);
+   el.textContent=parseInt(el.textContent)+val;
+}
+</script>
+
+</body>
+</html>
